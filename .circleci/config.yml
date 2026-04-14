@@ -1,0 +1,17 @@
+version: 2.1
+
+jobs:
+  hello:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - checkout
+      - run:
+          name: Afficher un message
+          command: echo "Hello CircleCI"
+
+workflows:
+  version: 2
+  hello_workflow:
+    jobs:
+      - hello
